@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#FDFBF4">
+<title>실종신고서</title>
+<meta name="description" content="담당: 박세원 외 열람 금지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실종신고서">
+<meta property="og:description" content="담당: 박세원 외 열람 금지">
+<meta property="og:image" content="https://yoogunwook.github.io/wedding-invitation/photo.jpg">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="640">
+<meta property="og:url" content="https://yoogunwook.github.io/wedding-invitation/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Hi+Melody&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#F2CF55;
+  --paper:#FDFBF4;
+  --print:#222;          /* 인쇄 글씨 */
+  --line:#3a3a3a;        /* 표 선 */
+  --pen:#1E3A9A;         /* 볼펜 */
+  --red:#C9302C;         /* 인주 */
+  --muted:#6b6b6b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --desk:#3A300C; color-scheme: dark; }
+}
+:root[data-theme="dark"]{ --desk:#3A300C; color-scheme: dark; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{
+  font-family:"Nanum Myeongjo","NanumMyeongjo","AppleMyungjo","Batang",serif;
+  color:var(--print);background:var(--paper);min-height:100svh;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  word-break:keep-all;-webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+.pen{font-family:"Hi Melody",cursive;color:var(--pen);font-size:1.3rem;line-height:1.25;text-wrap:pretty}
+
+.sheet{position:relative;max-width:460px;min-height:100svh;margin:0 auto;background:var(--paper);
+  padding:30px 20px 40px}
+
+.top{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
+h1{margin:18px 0 4px;text-align:center;font-size:1.65rem;font-weight:800;letter-spacing:.55em;padding-left:.55em}
+.subtitle{text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* ---------- 열람 칸 ---------- */
+.gate{min-height:100svh}
+.gate .sheet{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.gate .top{position:absolute;top:30px;left:20px;right:20px}
+.gate .boxes{justify-content:center}
+.gate .sheet{width:100%}
+.gate-body{margin-top:30px;font-size:.88rem;line-height:1.7}
+.boxes{position:relative;display:flex;align-items:center;gap:4px;margin-top:12px}
+.box{position:relative;width:32px;height:40px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.box .pen{font-size:1.9rem;line-height:1;transform:translateY(4px)}
+.sep{width:12px;text-align:center;color:var(--muted)}
+.boxes input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;border:0;caret-color:transparent}
+.boxes.bad .box{border-color:var(--red)}
+.boxes.focus .box.cur::after{content:"";position:absolute;left:7px;right:7px;bottom:6px;height:2px;border-radius:1px;
+  background:var(--pen);animation:blink 1.05s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:0}}
+.err{min-height:1.5em;margin-top:10px}
+.err.pen{color:var(--red);font-size:1.15rem}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fine{margin-top:26px;font-size:.68rem;color:var(--muted);line-height:1.6}
+
+/* ---------- 신고서 표 ---------- */
+table{width:100%;margin-top:22px;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:8px 8px;vertical-align:middle;text-align:left}
+th{width:74px;font-size:.74rem;font-weight:700;background:#F1EEE4;text-align:center;line-height:1.35}
+td.photo{width:92px;padding:6px;text-align:center;vertical-align:top}
+.photo-slot{position:relative;aspect-ratio:3/4;border:1px dashed #999;display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;color:var(--muted);overflow:hidden}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-slot.has{border:0;overflow:visible}
+.photo-note{margin-top:12px;font-size:1.05rem;line-height:1.3;white-space:pre-line;transform:rotate(-3deg)}
+.photo-slot.has::after{content:"";position:absolute;top:-4px;left:50%;width:46px;height:14px;transform:translateX(-50%) rotate(-4deg);
+  z-index:1;background:rgba(214,196,138,.62);box-shadow:0 1px 1.5px rgba(0,0,0,.12)}
+.printed{font-size:.86rem;line-height:1.5}
+.printed small{display:block;font-size:.72rem;color:var(--muted)}
+
+.redact{display:inline-block;height:1.15em;background:#111;vertical-align:middle;
+  border-radius:3px 9px 4px 7px;transform:rotate(-.6deg)}
+.redact + .redact{transform:rotate(.8deg);margin-left:4px}
+.maps{margin-top:4px;font-size:.78rem}
+.maps a{color:var(--print);margin-right:10px;text-underline-offset:3px}
+.maps a:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.notes{margin-top:-1px;border:1px solid var(--line);padding:10px 10px 12px}
+.notes .label{font-size:.74rem;font-weight:700}
+.notes .pen{margin-top:4px}
+
+.declare{margin-top:22px;font-size:.84rem;line-height:1.8;text-align:center}
+.date{margin-top:14px;text-align:center;font-size:.86rem;letter-spacing:.08em}
+.signer{position:relative;margin-top:18px;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:.86rem}
+.signer .pen{font-size:1.5rem}
+.seal{position:relative;flex:none;width:52px;height:52px;border:2.5px solid var(--red);border-radius:50%;
+  color:var(--red);display:grid;place-items:center;
+  font:800 .68rem/1.08 "Nanum Myeongjo",serif;text-align:center;
+  transform:rotate(-12deg);opacity:.85;mix-blend-mode:multiply;margin-left:-26px}
+.to{margin-top:20px;text-align:center;font-size:1.05rem;font-weight:800;letter-spacing:.12em}
+.margin-note{margin-top:28px;transform:rotate(-2deg);font-size:1.4rem;min-height:1.3em}
+
+
+/* ---------- 사건 종결 도장 ---------- */
+#placeBox{position:relative}
+.stamp-holder{position:absolute;inset:0 -14px 0 0;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:3}
+.closed-stamp{background:rgba(253,251,244,.35);padding:6px 10px 5px;border:3px double var(--red);border-radius:4px;
+  color:var(--red);font:800 1.2rem/1.2 "Nanum Myeongjo",serif;letter-spacing:.22em;text-align:center;
+  transform:rotate(-9deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none}
+.closed-stamp small{display:block;margin-top:2px;font-size:.58rem;letter-spacing:.04em;font-weight:700}
+.anim .closed-stamp{opacity:0}
+.anim .closed-stamp.hit{animation:stamp2 .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp2{0%{opacity:0;transform:rotate(-9deg) scale(2.4)}60%{opacity:.9;transform:rotate(-9deg) scale(.94)}100%{opacity:.85;transform:rotate(-9deg) scale(1)}}
+
+/* ---------- 애니메이션 ---------- */
+.anim .ch{opacity:0}
+.anim .go .ch{animation:ink .28s ease-out forwards}
+@keyframes ink{from{opacity:0}to{opacity:1}}
+.box .pen.pop{animation:popin .25s ease-out}
+@keyframes popin{from{opacity:0;transform:translateY(4px) scale(1.3)}}
+#gate .sheet.leave{animation:leave .55s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes leave{to{opacity:0;transform:translate(-30px,-60px) rotate(-6deg)}}
+#doc.arrive{animation:arrive .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(40px) rotate(1.5deg)}}
+.anim .photo-slot.has{animation:taped .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes taped{from{opacity:0;transform:translateY(-18px) rotate(-8deg) scale(1.08)}}
+.anim .redact{transform-origin:left center;animation:marker .45s ease-in-out both}
+@keyframes marker{from{transform:scaleX(0)}}
+.anim .seal{opacity:0}
+.anim .seal.stamped{animation:stamp .4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.2)}60%{opacity:.9;transform:rotate(-12deg) scale(.92)}100%{opacity:.85;transform:rotate(-12deg) scale(1)}}
+.signer:has(.stamped){animation:thud .3s .25s ease-out}
+@keyframes thud{40%{transform:translateY(2px)}}
+
+@media (prefers-reduced-motion: reduce){ .shake,.pop,.boxes .box.cur::after{animation:none!important} }
+</style>
+</head>
+<body>
+
+<!-- 열람 -->
+<section class="gate" id="gate">
+  <div class="sheet">
+    <div class="top"><span>[별지 제1호 서식]</span><span>접수번호 2026-1129</span></div>
+    <h1>실종신고서</h1>
+    <p class="subtitle">담당: 박세원 외 열람 금지</p>
+
+    <div class="gate-body">
+      <p>본 서류를 열람하려면 아래 칸에 열람번호를 기재하십시오.</p>
+      <p style="color:var(--muted);font-size:.8rem" id="hint"></p>
+      <div class="boxes" id="boxes">
+        <input id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="열람번호" aria-describedby="hint err">
+      </div>
+      <p class="err pen" id="err" role="alert"></p>
+    </div>
+    <p class="fine">※ 실종자는 무사하니 놀라지 마십시오.</p>
+  </div>
+</section>
+
+<!-- 신고서 -->
+<main class="sheet" id="doc" hidden>
+  <div class="top"><span>[별지 제1호 서식]</span><span>접수번호 2026-1129</span></div>
+  <h1>실종신고서</h1>
+  <p class="subtitle">담당: 박세원 외 열람 금지</p>
+  <div class="closed-stamp" id="closedStamp" hidden>사건 종결<small id="closedSub"></small></div>
+
+  <table>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="notes">
+    <p class="label">참고 사항</p>
+    <div id="notes"></div>
+  </div>
+
+  <p class="declare">위와 같이 실종 사실을 신고하오니<br>신속히 찾아 주시기 바랍니다.</p>
+  <p class="date">2026년 11월 24일</p>
+  <div class="signer">신고인 <span class="pen">유건욱</span><span>(인)</span><span class="seal" aria-hidden="true"><span>유<br>건<br>욱</span></span></div>
+  <p class="to">박세원 귀하</p>
+
+  <p class="pen margin-note" id="marginNote"></p>
+</main>
+
+<script>
+/* =========================================================
+   여기만 수정하면 돼요
+   ========================================================= */
+const CONFIG = {
+  passHint: '(힌트: 우리 결혼식 날짜와 시간, 8자리)',
+  passLength: 8,
+  photo: 'photo.jpg',                          // 내 사진 파일명. index.html과 같은 폴더에
+  eventAt:  '2026-11-29T16:00:00+09:00',
+  revealAt: '2026-11-29T09:00:00+09:00',
+  revealText: '※ 수사상 기밀. 2026. 11. 29.(일) 09:00 이후 열람 가능',
+  showPlaceNow: false,                         // true: 지금 바로 장소 표시 / false: revealAt까지 숨김
+  // 숨길 내용(열람번호, 프로필, 장소, 메모 등)은 secret.json에 적고 `node build.mjs`를 실행하면
+  // 열람번호로 암호화되어 아래 sealed에 들어가요. 여기를 직접 고치지 마세요.
+  sealed: /*SEALED*/{"iter":300000,"salt":"VEWF1SbXnJguPwvzFQK28w==","iv":"x5+Yb5E0e7OZGFaX","ct":"/W9r6BhGBtkOwaVpFCII+LeoQR3UqNZQxrez4SH0eAAAYCojYnIJVvj09kW0rPV99ro5+cBQq8d/4Nko3erX/hUIFDEBJbs0K2oJ5vnW+pLAf9knk2ez6gZN1skcm/AborajF31A5+69LZ/AyWYlh1Z8w9/pqPcjJxoL4GJYBptavVYy03P+J9UO2tgCE8xhiiitPDc4FXnoGIgKZW+ycqbt12v45dx+PmqZXHsXFOAxJOQT7SzeYjcavUTe6givf8Fbe5lDvL8Jygz+usBvjwJqifTLMGYG2LrqmpeDgyOjzkuJZ3gf2uVzkk0KSFCkNLE/1/x+2v8kpLLeOcSxZY7L4/56IISHP5bETzYPKwrYN3oDIG2K0eBP6WUOx6c6TUygoWeADfjI9pgsgDWkpj6QYXv6R9RbiGbhC67q/TBRkR9S4Lp7y4CO4tUwFmOlA8iObKrOH67gmjQHyVT+2l1DGFfCCOpdj97cCeO4jZU9WjveOoDFms5t2psnpsP/6qBl497VbgXC7puu+3Qd32ugmGN4olJnUX1BWWjnvXoJntC8NhsliS3FT/jReMJ+AkuZkiW7Z4N9AMRj0jI9BL9LtDKs10yHL9wUH0yAGtu5GyehgWjisyW3KLckEKn4f8JbvsTzf6cDWY8nHfudbp2UMBakXsgzQCPLvfuz2N5jf7oqZW+m5E+SH45ZSm1nQ6B5KZwSnvt6zLt3MOPIKu6hcgwpwfnZyBHDmHec8rwMgX1ijrQFguOZvdN3f97xv9mBddwh3rL4Qlxe7MeJ6aEgCcKIhtyGoAMBFnEHbUBTRMi1VufEfoceZliDsL/meGAkof+CR9Lj5XH8R3lyxNrBkUvp1zrMG2ULBvoqJXgUcymoTqwl7jkIGkSIM7F5LFYCdNpgzO9xuXkCeJGxqT3hmEVpEJeZygPoUfx8I7CYxq3Cgu7M8nF7zAtfUtR45MfWWeUE/iLrL94VZ8NDhR/B+WwzSWZqZbAvJOOE3awoOPuKZNFj1Cky7RrfiXm2qVQ05qZPcQKOGcLgRh9ljVfmNfpPEHEbcsrJNLQtChiIUWjSa9lMBGs1gqxj62XVMDO25rCHPRFONiAAxJXMQTuuXeH2LWFGfIIiUSnzlCv/A2H5DWLBb9EWsC4="}/*END*/
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const PV = LOCAL ? new URLSearchParams(location.search).get('preview') : null;   // 테스트용(내 컴퓨터에서만): ?preview=reveal / ?preview=closed
+const FORCE_REVEAL = CONFIG.showPlaceNow || PV === 'reveal' || PV === 'closed';
+const isClosed = () => PV === 'closed' || Date.now() >= new Date(CONFIG.eventAt);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let docReady = false, closedShown = false;
+try{ localStorage.removeItem('unlocked'); }catch(e){}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 손글씨 효과: 글자를 쪼개서 한 자씩 써지게 ---------- */
+const PER = 22;                                   // 한 글자당 ms
+function prep(el){                                // 글자를 span으로 쪼개둠
+  const t = el.textContent; el.textContent = '';
+  [...t].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; el.appendChild(s); });
+  return el;
+}
+function write(el, start){                        // start(ms)부터 써지기 시작, 끝나는 시각 반환
+  const chs = el.querySelectorAll('.ch');
+  chs.forEach((c,i) => c.style.animationDelay = (start + i*PER) + 'ms');
+  el.classList.add('go');
+  return start + chs.length*PER;
+}
+function onView(el, fn, th = .6){
+  new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); fn(); } }, { threshold: th }).observe(el);
+}
+
+$('hint').textContent = CONFIG.passHint;
+
+/* ---------- 암호 풀기: 열람번호 → PBKDF2 → AES-GCM ---------- */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unseal(pass){
+  const S = CONFIG.sealed; if (!S) throw new Error('sealed 없음: node build.mjs 실행 필요');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(S.salt), iterations: S.iter, hash: 'SHA-256' },
+                                            base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(S.iv) }, key, b64(S.ct));   // 번호가 틀리면 여기서 실패
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+/* ---------- 내용 채우기 (암호가 풀린 뒤 실행) ---------- */
+function fill(){
+$('marginNote').textContent = CONFIG.marginNote;
+$('notes').innerHTML = CONFIG.notes.map((n,i) => `<p class="pen">${i+1}. ${esc(n)}</p>`).join('');
+
+const P = CONFIG.profile;
+$('rows').innerHTML =
+  P.map(([k,v],i) => `<tr><th>${esc(k)}</th><td class="pen">${esc(v)}</td>${i===0 ? `<td class="photo" rowspan="${P.length}"><div class="photo-slot" id="photo">사진<br>(3×4)</div>${CONFIG.photoNote ? `<p class="pen photo-note">${esc(CONFIG.photoNote)}</p>` : ''}</td>` : ''}</tr>`).join('')
+  + `<tr><th>최근 행적</th><td class="pen" colspan="2" id="trail"></td></tr>`
+  + `<tr><th>접선 일시</th><td colspan="2"><p class="pen" id="meet">${esc(CONFIG.meetText)}</p><p class="printed"><small id="countdown"></small></p></td></tr>`
+  + `<tr><th>발견 장소</th><td colspan="2" id="placeBox"></td></tr>`;
+
+if (CONFIG.photo) {
+  const img = new Image(); img.src = CONFIG.photo; img.alt = '실종자 사진';
+  img.onload = () => { $('photo').textContent = ''; $('photo').appendChild(img); $('photo').classList.add('has'); };
+}
+$('closedSub').textContent = CONFIG.closedSub;
+buildPlace(isOpen());
+tick(); setInterval(tick, 1000);
+}
+
+/* ---------- 시간 ---------- */
+const pad = n => String(n).padStart(2,'0');
+function left(target){
+  const t = Math.max(0, Math.floor((new Date(target) - Date.now())/1000));
+  if (!t) return '';
+  const d = Math.floor(t/86400), h = Math.floor(t%86400/3600), m = Math.floor(t%3600/60), s = t%60;
+  return (d ? `${d}일 ` : '') + `${pad(h)}시간 ${pad(m)}분 ${pad(s)}초`;
+}
+const isOpen = () => (FORCE_REVEAL || Date.now() >= new Date(CONFIG.revealAt)) && CONFIG.place.name;
+
+/* 발견 장소 칸 만들기 (상태가 바뀔 때만 다시 그림) */
+function buildPlace(open){
+  const box = $('placeBox'), p = CONFIG.place;
+  box.dataset.state = open ? 'open' : 'locked';
+  $('trail').textContent = open ? CONFIG.trail.after : CONFIG.trail.before;
+  if (open) {
+    const q = encodeURIComponent(p.address || p.name);
+    box.innerHTML = `<p class="pen" id="placeName"></p><p class="printed"><small id="placeAddr"></small></p>
+      <p class="maps"><a href="${p.naverUrl || 'https://map.naver.com/p/search/' + q}" target="_blank" rel="noopener">네이버 지도</a><a href="${p.kakaoUrl || 'https://map.kakao.com/link/search/' + q}" target="_blank" rel="noopener">카카오맵</a></p>`;
+    $('placeName').textContent = p.name; $('placeAddr').textContent = p.address;
+  } else {
+    box.innerHTML = `<span class="redact" style="width:46%"></span><span class="redact" style="width:30%"></span>
+      <p class="printed" style="margin-top:8px;font-size:.78rem">${esc(CONFIG.revealText)}</p>
+      <p class="printed"><small id="revealLeft"></small></p>`;
+  }
+}
+
+function tick(){
+  const e = left(CONFIG.eventAt);
+  $('countdown').textContent = (e && PV !== 'closed') ? `만나기까지 ${e}` : '접선 완료';
+  if (isClosed() && docReady) stampClosed(0);
+  const open = isOpen();
+  if ((open ? 'open' : 'locked') !== $('placeBox').dataset.state) {
+    const changed = !!$('placeBox').dataset.state;      // 보는 중에 9시가 된 경우
+    buildPlace(open);
+    if (changed && open) { prep($('trail')); prep($('placeName')); write($('placeName'), write($('trail'), 0) + 200); }
+  }
+  if (!open) { const r = left(CONFIG.revealAt); $('revealLeft').textContent = r ? `열람까지 ${r} 남음` : '곧 열람 가능'; }
+}
+
+/* ---------- 사건 종결 도장 ---------- */
+function stampClosed(delay){
+  if (closedShown) return; closedShown = true;
+  const el = $('closedStamp'); el.hidden = false;
+  const holder = document.createElement('div'); holder.className = 'stamp-holder';   // '발견 장소' 칸 오른쪽 가운데에 찍기
+  holder.appendChild(el); $('placeBox').appendChild(holder);
+  if (document.body.classList.contains('anim')) setTimeout(() => el.classList.add('hit'), delay);
+}
+
+/* ---------- 신고서 열릴 때 연출 ---------- */
+function playDoc(){
+  if (REDUCE) { docReady = true; if (isClosed()) stampClosed(0); return; }
+  $('photo').style.animationDelay = '250ms';
+  document.body.classList.add('anim');
+  // 1) 표 안 손글씨를 위에서부터 차례로 써 내려감
+  const pens = [...document.querySelectorAll('#rows .pen:not(.photo-note)'), ...document.querySelectorAll('#rows .photo-note')];
+  pens.forEach(prep);
+  let t = 450;
+  pens.forEach(el => { t = write(el, t) + 120; });
+  // 2) 매직은 쓱 그어짐 (사진은 위에서 툭 붙음). 접선 시각이 지났으면 표를 다 쓴 뒤 '사건 종결' 도장 쾅
+  docReady = true;
+  if (isClosed()) stampClosed(t + 300);
+  document.querySelectorAll('.redact').forEach((r,i) => r.style.animationDelay = (t + i*220) + 'ms');
+  // 3) 참고 사항: 표를 다 쓴 뒤 + 화면에 보일 때 (둘 다 충족해야 시작)
+  const t0 = performance.now(), since = () => performance.now() - t0;
+  const notes = [...document.querySelectorAll('#notes .pen')]; notes.forEach(prep);
+  let notesEnd = Infinity;                         // 참고 사항이 끝나는 시각 (t0 기준)
+  const tableEnd = t + 300;
+  onView($('notes'), () => {
+    const begin = Math.max(since(), tableEnd);
+    let n = begin - since();
+    notes.forEach(el => { n = write(el, n) + 200; });
+    notesEnd = since() + n;
+  }, .5);
+  // 4) 서명 → 도장 쾅 → 여백 낙서 (참고 사항이 끝난 뒤 + 화면에 보일 때)
+  const signName = document.querySelector('.signer .pen'); prep(signName);
+  const note = prep($('marginNote'));
+  onView(document.querySelector('.signer'), () => {
+    const go = () => {
+      const end = write(signName, 150);
+      setTimeout(() => document.querySelector('.seal').classList.add('stamped'), end + 250);
+      write(note, end + 900);
+    };
+    const wait = () => notesEnd === Infinity ? setTimeout(wait, 200)
+                                             : setTimeout(go, Math.max(0, notesEnd + 300 - since()));
+    wait();
+  }, .9);
+}
+
+/* ---------- 열람번호 칸 ---------- */
+const boxes = $('boxes'), code = $('code'), N = CONFIG.passLength;
+code.maxLength = N;
+const cells = [];
+for (let i = 0; i < N; i++) {
+  if (i === 4) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '-'; boxes.insertBefore(s, code); }
+  const b = document.createElement('span'); b.className = 'box'; b.innerHTML = '<span class="pen"></span>';
+  boxes.insertBefore(b, code); cells.push(b.firstChild);
+}
+let prev = '';
+const paint = v => {
+  cells.forEach((c,i) => {
+    c.textContent = v[i] || '';
+    if (i === v.length - 1 && v.length > prev.length) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+  });
+  prev = v;
+  cells.forEach((c,i) => c.parentNode.classList.toggle('cur', i === v.length));
+};
+code.addEventListener('focus', () => boxes.classList.add('focus'));
+code.addEventListener('blur', () => boxes.classList.remove('focus'));
+paint('');
+let checking = false;
+code.addEventListener('input', async () => {
+  if (checking) return;
+  const v = code.value.replace(/\D/g,'').slice(0,N);
+  code.value = v; paint(v); boxes.classList.remove('bad'); $('err').textContent = '';
+  if (v.length < N) return;
+  checking = true;
+  let secret = null;
+  try { secret = await unseal(v); } catch (e) { if (!CONFIG.sealed) console.error(e); }
+  checking = false;
+  if (secret) {
+    Object.assign(CONFIG, secret); fill();
+    code.blur();
+    const sheet = document.querySelector('#gate .sheet');
+    setTimeout(() => sheet.classList.add('leave'), 350);
+    setTimeout(() => {
+      $('gate').hidden = true; $('doc').hidden = false; scrollTo(0,0);
+      if (!REDUCE) $('doc').classList.add('arrive');
+      playDoc();
+    }, REDUCE ? 300 : 900);
+  } else {
+    boxes.classList.add('bad'); $('err').textContent = '번호가 틀렸어. 다시 써봐';
+    boxes.classList.remove('shake'); void boxes.offsetWidth; boxes.classList.add('shake');
+    setTimeout(() => { code.value=''; prev=''; paint(''); }, 500);
+  }
+});
+</script>
+</body>
+</html>
